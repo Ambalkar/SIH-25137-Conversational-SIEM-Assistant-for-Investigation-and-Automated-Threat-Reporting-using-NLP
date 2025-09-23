@@ -148,7 +148,7 @@
                                     type="text"
                                     id="query-input"
                                     class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                                    placeholder="Ask in natural language: 'Show me failed logins from yesterday'"
+                                    placeholder="Ask in natural language: 'Show me failed logins'"
                                 />
                                 <button
                                     id="query-btn"
@@ -163,13 +163,13 @@
                                 <p class="text-sm text-gray-600 mb-2">Quick queries:</p>
                                 <div class="flex flex-wrap gap-2" id="predefined-queries">
                                     <button class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1 rounded-full transition-colors">
-                                        Show me failed login attempts from yesterday
+                                        Show me failed login attempts 
                                     </button>
                                     <button class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1 rounded-full transition-colors">
-                                        Find malware detections in the last hour
+                                        Find malware detections
                                     </button>
                                     <button class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1 rounded-full transition-colors">
-                                        What network anomalies occurred today?
+                                        What network anomalies occurred ?
                                     </button>
                                     <button class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1 rounded-full transition-colors">
                                         Show high severity security events
@@ -185,7 +185,7 @@
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
                                 </svg>
                                 <p>Start by asking a question about your security data</p>
-                                <p class="text-sm mt-2">Try: "Show me failed login attempts from yesterday"</p>
+                                <p class="text-sm mt-2">Try: "Show me failed login attempts"</p>
                             </div>
                         </div>
                     </div>
@@ -429,9 +429,9 @@
                     data: mockSecurityEvents.failed_logins,
                     elasticQuery: 'index=endpoint Keywords="Audit Failure" EventCode=4625',
                     insights: [
-                        'Multiple failed attempts from 192.168.1.100',
+                        'Multiple failed attempts from 192.168.10.10',
                         '5 unique users affected in the last 24 hour',
-                        'Account lockout triggered for jsmith@corp.com'
+                        'Account lockout triggered for drao@dev.local'
                     ]
                 };
             }
@@ -444,9 +444,9 @@
                     data: mockSecurityEvents.malware_detections,
                     elasticQuery: 'index=endpoint EventCode=5061',
                     insights: [
-                        '3 malware samples detected in the last hour',
+                        'Cryptographic Operations',
                         'All threats successfully contained',
-                        'WS-001 shows repeated infections'
+                        'ADDC01 shows repeated infections'
                     ]
                 };
             }
@@ -459,7 +459,7 @@
                     data: mockSecurityEvents.network_anomalies,
                     elasticQuery: 'index=endpoint EventCode=4776',
                     insights: [
-                        'Large data transfer detected from 192.168.1.50',
+                        'Large data transfer detected from 192.168.1.5',
                         'High frequency DNS queries from 10.0.0.25',
                         'Connection to unusual external destination'
                     ]
@@ -472,7 +472,7 @@
                     title: 'High Severity Security Events',
                     description: 'Critical and high-priority security incidents',
                     data: [...mockSecurityEvents.failed_logins.filter(item => item.severity === 'high'), ...mockSecurityEvents.malware_detections],
-                    elasticQuery: 'index=endpoint Security_ID="S-1-5-20"',
+                    elasticQuery: 'index=endpoint EventCode=4624 source="WinEventLog:Security" Impersonation_Level=Impersonation Keywords="Audit Success" Authentication_Package=NTLM',
                     insights: [
                         'Critical threats requiring immediate attention',
                         'Multiple authentication failures detected',
@@ -489,7 +489,7 @@
                 data: [...mockSecurityEvents.failed_logins.slice(0, 3), ...mockSecurityEvents.malware_detections.slice(0, 2)],
                 elasticQuery: 'index=security earliest=-1h@h latest=@h',
                 insights: [
-                    'Total of 100 security events in the last hour',
+                    'Total of 100 security events',
                     'Critical threats: 2, High: 8, Medium: 15, Low: 75',
                     'All critical threats have been addressed'
                 ]
@@ -541,7 +541,7 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
                         </svg>
                         <p>Start by asking a question about your security data</p>
-                        <p class="text-sm mt-2">Try: "Show me failed login attempts from yesterday"</p>
+                        <p class="text-sm mt-2">Try: "Show me failed login attempts"</p>
                     </div>
                 `;
                 return;
