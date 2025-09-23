@@ -1,0 +1,102 @@
+# NLP-SIEM Configuration File
+# This file contains all configuration settings for the enhanced NLP-SIEM system
+
+database:
+  url: "sqlite:///nlp_siem.db"
+  pool_size: 10
+  max_overflow: 20
+  pool_timeout: 30
+  pool_recycle: 3600
+
+security:
+  secret_key: "your-secret-key-here-change-in-production"
+  encryption_enabled: true
+  jwt_secret: "your-jwt-secret-here-change-in-production"
+  jwt_expiration_hours: 24
+  api_key_header: "X-API-Key"
+  cors_origins:
+    - "http://localhost:3000"
+    - "http://localhost:8080"
+    - "http://127.0.0.1:3000"
+    - "http://127.0.0.1:8080"
+  rate_limit_per_minute: 100
+  session_timeout_minutes: 30
+
+ml:
+  model_path: "models"
+  anomaly_detection_enabled: true
+  model_update_interval_hours: 24
+  training_data_retention_days: 30
+  min_training_samples: 1000
+  feature_columns:
+    - "source_port"
+    - "destination_port"
+    - "network_bytes"
+    - "duration"
+    - "description_length"
+    - "threat_indicator_count"
+  contamination_rate: 0.1
+
+logging:
+  level: "INFO"
+  file_path: "logs"
+  max_file_size_mb: 100
+  backup_count: 5
+  enable_console: true
+  enable_file: true
+  enable_syslog: false
+  structured_logging: true
+  log_security_events: true
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+  debug: false
+  workers: 4
+  reload: false
+  api_version: "v1"
+  enable_docs: true
+  request_timeout_seconds: 30
+  max_request_size_mb: 10
+
+monitoring:
+  enable_prometheus: true
+  prometheus_port: 9090
+  health_check_interval_seconds: 30
+  alert_thresholds:
+    high_severity_events_per_hour: 10
+    cpu_usage_percent: 80
+    memory_usage_percent: 85
+    disk_usage_percent: 90
+  notification_webhook: ""
+  enable_email_alerts: false
+  smtp_server: ""
+  smtp_port: 587
+  smtp_username: ""
+  smtp_password: ""
+
+nlp:
+  model_name: "microsoft/DialoGPT-medium"
+  max_sequence_length: 512
+  confidence_threshold: 0.7
+  supported_languages:
+    - "en"
+    - "es"
+    - "fr"
+    - "de"
+  enable_spell_check: true
+  query_cache_size: 1000
+  cache_ttl_seconds: 300
+
+integration:
+  splunk_host: ""
+  splunk_port: 8089
+  splunk_token: ""
+  elasticsearch_host: ""
+  elasticsearch_port: 9200
+  elasticsearch_username: ""
+  elasticsearch_password: ""
+  wazuh_host: ""
+  wazuh_port: 55000
+  wazuh_api_key: ""
+  enable_siem_integration: false

@@ -162,16 +162,16 @@
                             <div class="mt-4">
                                 <p class="text-sm text-gray-600 mb-2">Quick queries:</p>
                                 <div class="flex flex-wrap gap-2" id="predefined-queries">
-                                    <button class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1 rounded-full transition-colors">
+                                    <button class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1 rounded-full transition-colors" data-splunk="index=security sourcetype=authentication action=failure | timechart count by user">
                                         Show me failed login attempts from yesterday
                                     </button>
-                                    <button class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1 rounded-full transition-colors">
+                                    <button class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1 rounded-full transition-colors" data-splunk="index=security sourcetype=malware | search earliest=-1h latest=now">
                                         Find malware detections in the last hour
                                     </button>
-                                    <button class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1 rounded-full transition-colors">
+                                    <button class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1 rounded-full transition-colors" data-splunk="index=security sourcetype=network | search anomaly_score>0.7 | table _time, src_ip, dest_ip, bytes, protocol">
                                         What network anomalies occurred today?
                                     </button>
-                                    <button class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1 rounded-full transition-colors">
+                                    <button class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1 rounded-full transition-colors" data-splunk="index=security | search severity>=8 | table _time, severity, signature, src_ip, dest_ip">
                                         Show high severity security events
                                     </button>
                                 </div>
@@ -337,26 +337,166 @@
     </div>
 
     <script>
-        // Mock security event data
-        const mockSecurityEvents = {
-            failed_logins: [
-                { timestamp: '2024-09-19 14:30:15', user: 'admin@corp.com', ip: '192.168.1.100', reason: 'Invalid password', severity: 'medium' },
-                { timestamp: '2024-09-19 14:28:42', user: 'jsmith@corp.com', ip: '10.0.0.15', reason: 'Account locked', severity: 'high' },
-                { timestamp: '2024-09-19 14:25:10', user: 'service_account', ip: '172.16.0.5', reason: 'Invalid credentials', severity: 'low' },
-                { timestamp: '2024-09-19 14:20:33', user: 'admin@corp.com', ip: '192.168.1.100', reason: 'Invalid password', severity: 'medium' },
-                { timestamp: '2024-09-19 14:15:55', user: 'unknown_user', ip: '203.0.113.42', reason: 'User not found', severity: 'high' }
-            ],
-            malware_detections: [
-                { timestamp: '2024-09-19 15:45:20', file: 'suspicious.exe', host: 'WS-001', signature: 'Trojan.Generic', action: 'Quarantined' },
-                { timestamp: '2024-09-19 15:30:15', file: 'malware.dll', host: 'SRV-DB01', signature: 'Backdoor.Agent', action: 'Blocked' },
-                { timestamp: '2024-09-19 15:15:08', file: 'payload.js', host: 'WS-045', signature: 'JS.Downloader', action: 'Deleted' }
-            ],
-            network_anomalies: [
-                { timestamp: '2024-09-19 16:10:30', source: '10.0.0.25', destination: '8.8.8.8', bytes: 1048576, protocol: 'DNS', anomaly: 'High frequency queries' },
-                { timestamp: '2024-09-19 16:05:15', source: '192.168.1.50', destination: '203.0.113.100', bytes: 52428800, protocol: 'HTTP', anomaly: 'Large data transfer' },
-                { timestamp: '2024-09-19 15:55:42', source: '172.16.0.10', destination: '185.199.108.153', bytes: 2097152, protocol: 'HTTPS', anomaly: 'Unusual destination' }
-            ]
-        };
+        // API Configuration
+        const API_BASE_URL = 'http://localhost:8000/api/v1';
+
+        // Real API integration
+        async function fetchSecurityEvents(hours = 24, severity = null, source_ip = null, limit = 100) {
+            try {
+                const params = new URLSearchParams({
+                    hours: hours.toString(),
+                    limit: limit.toString()
+                });
+
+                if (severity) params.append('severity', severity);
+                if (source_ip) params.append('source_ip', source_ip);
+
+                const response = await fetch(`${API_BASE_URL}/events?${params}`);
+                if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+
+                return await response.json();
+            } catch (error) {
+                console.error('Error fetching security events:', error);
+                // Fallback to mock data if API is not available
+                return getMockSecurityEvents();
+            }
+        }
+
+        async function processNLQuery(query, timeRangeHours = 24, limit = 100) {
+            try {
+                const response = await fetch(`${API_BASE_URL}/query`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        query: query,
+                        time_range_hours: timeRangeHours,
+                        limit: limit
+                    })
+                });
+
+                if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+
+                return await response.json();
+            } catch (error) {
+                console.error('Error processing NL query:', error);
+                // Fallback to mock processing
+                return processMockNLQuery(query);
+            }
+        }
+
+        async function getSystemStats() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/stats`);
+                if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+
+                return await response.json();
+            } catch (error) {
+                console.error('Error fetching system stats:', error);
+                // Fallback to mock stats
+                return getMockSystemStats();
+            }
+        }
+
+        async function getSystemMetrics() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/metrics`);
+                if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+
+                return await response.json();
+            } catch (error) {
+                console.error('Error fetching system metrics:', error);
+                // Fallback to mock metrics
+                return getMockSystemMetrics();
+            }
+        }
+
+        async function checkHealth() {
+            try {
+                const response = await fetch(`${API_BASE_URL.replace('/api/v1', '')}/health`);
+                if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+
+                return await response.json();
+            } catch (error) {
+                console.error('Error checking health:', error);
+                return { status: 'unhealthy', timestamp: new Date().toISOString() };
+            }
+        }
+
+        // Mock data fallbacks (for when API is not available)
+        function getMockSecurityEvents() {
+            return [
+                { timestamp: '2024-09-19 14:30:15', source_ip: '192.168.1.100', event_type: 'authentication', severity: 'medium', description: 'Failed login attempt', username: 'admin@corp.com' },
+                { timestamp: '2024-09-19 14:28:42', source_ip: '10.0.0.15', event_type: 'authentication', severity: 'high', description: 'Account locked', username: 'jsmith@corp.com' },
+                { timestamp: '2024-09-19 14:25:10', source_ip: '172.16.0.5', event_type: 'authentication', severity: 'low', description: 'Invalid credentials', username: 'service_account' },
+                { timestamp: '2024-09-19 14:20:33', source_ip: '192.168.1.100', event_type: 'authentication', severity: 'medium', description: 'Failed login attempt', username: 'admin@corp.com' },
+                { timestamp: '2024-09-19 14:15:55', source_ip: '203.0.113.42', event_type: 'authentication', severity: 'high', description: 'User not found', username: 'unknown_user' }
+            ];
+        }
+
+        function processMockNLQuery(query) {
+            const lowerQuery = query.toLowerCase();
+
+            if (lowerQuery.includes('failed login') || lowerQuery.includes('login fail')) {
+                return {
+                    query: query,
+                    splunk_query: 'index=security sourcetype=authentication action=failure | timechart count by user',
+                    results: getMockSecurityEvents().filter(e => e.event_type === 'authentication'),
+                    insights: [
+                        'Multiple failed attempts from 192.168.1.100',
+                        '5 unique users affected in the last 24 hours',
+                        'Account lockout triggered for jsmith@corp.com'
+                    ],
+                    execution_time: 0.5,
+                    total_results: 5
+                };
+            }
+
+            return {
+                query: query,
+                splunk_query: 'index=security | stats count by sourcetype | sort -count',
+                results: getMockSecurityEvents(),
+                insights: ['General security overview'],
+                execution_time: 0.3,
+                total_results: 5
+            };
+        }
+
+        function getMockSystemStats() {
+            return {
+                total_events: 1247,
+                high_severity_events: 23,
+                unique_ips: 156,
+                unique_users: 89,
+                detection_rate: 0.018,
+                rules_count: 15,
+                threat_indicators: {
+                    'brute_force': 5,
+                    'malware': 3,
+                    'network_anomaly': 8
+                },
+                timestamp: new Date().toISOString()
+            };
+        }
+
+        function getMockSystemMetrics() {
+            return {
+                timestamp: new Date().toISOString(),
+                performance: {
+                    cpu_percent: 45.2,
+                    memory_percent: 67.8,
+                    disk_usage: 34.5,
+                    network_io: { bytes_sent: 1024000, bytes_recv: 2048000 }
+                },
+                detection: getMockSystemStats(),
+                database: {
+                    total_events: 1247,
+                    recent_events_24h: 156,
+                    severity_breakdown: { low: 800, medium: 300, high: 120, critical: 27 }
+                }
+            };
+        }
 
         // Chart data
         const hourlyAlerts = [
@@ -416,70 +556,7 @@
             renderSimpleCharts();
         });
 
-        // Natural Language Processing simulation
-        function processNLQuery(userQuery) {
-            const lowerQuery = userQuery.toLowerCase();
-            
-            // Simulate NLP parsing with different query patterns
-            if (lowerQuery.includes('failed login') || lowerQuery.includes('login fail')) {
-                return {
-                    type: 'failed_logins',
-                    title: 'Failed Login Attempts',
-                    description: 'Recent authentication failures detected',
-                    data: mockSecurityEvents.failed_logins,
-                    elasticQuery: '{"bool":{"must":[{"match":{"event.outcome":"failure"}},{"match":{"event.category":"authentication"}},{"range":{"@timestamp":{"gte":"now-24h"}}}]}}',
-                    insights: [
-                        'Multiple failed attempts from 192.168.1.100',
-                        '5 unique users affected in the last 24 hour',
-                        'Account lockout triggered for jsmith@corp.com'
-                    ]
-                };
-            }
-            
-            if (lowerQuery.includes('malware') || lowerQuery.includes('virus') || lowerQuery.includes('threat')) {
-                return {
-                    type: 'malware_detections',
-                    title: 'Malware Detections',
-                    description: 'Malicious files and threats identified',
-                    data: mockSecurityEvents.malware_detections,
-                    elasticQuery: '{"bool":{"must":[{"match":{"event.category":"malware"}},{"range":{"@timestamp":{"gte":"now-1h"}}}]}}',
-                    insights: [
-                        '3 malware samples detected in the last hour',
-                        'All threats successfully contained',
-                        'WS-001 shows repeated infections'
-                    ]
-                };
-            }
-            
-            if (lowerQuery.includes('network') || lowerQuery.includes('anomal') || lowerQuery.includes('traffic')) {
-                return {
-                    type: 'network_anomalies',
-                    title: 'Network Anomalies',
-                    description: 'Unusual network traffic patterns detected',
-                    data: mockSecurityEvents.network_anomalies,
-                    elasticQuery: '{"bool":{"must":[{"match":{"event.category":"network"}},{"range":{"bytes":{"gte":1000000}}}]}}',
-                    insights: [
-                        'Large data transfer detected from 192.168.1.50',
-                        'High frequency DNS queries from 10.0.0.25',
-                        'Connection to unusual external destination'
-                    ]
-                };
-            }
-            
-            // Default response for other queries
-            return {
-                type: 'general',
-                title: 'Security Overview',
-                description: 'General security status and recent events',
-                data: [...mockSecurityEvents.failed_logins.slice(0, 3), ...mockSecurityEvents.malware_detections.slice(0, 2)],
-                elasticQuery: '{"bool":{"must":[{"range":{"@timestamp":{"gte":"now-1h"}}}]}}',
-                insights: [
-                    'Total of 100 security events in the last hour',
-                    'Critical threats: 2, High: 8, Medium: 15, Low: 75',
-                    'All critical threats have been addressed'
-                ]
-            };
-        }
+
 
         async function handleQuery() {
             if (!queryInput.value.trim() || isProcessing) return;
@@ -566,7 +643,7 @@
                                     </button>
                                 </div>
                                 <div class="overflow-x-auto">
-                                    ${message.content.elasticQuery}
+                                    ${message.content.splunkQuery}
                                 </div>
                             </div>
                             
