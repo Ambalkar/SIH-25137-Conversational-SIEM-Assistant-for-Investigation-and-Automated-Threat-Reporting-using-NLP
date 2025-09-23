@@ -427,7 +427,7 @@
                     title: 'Failed Login Attempts',
                     description: 'Recent authentication failures detected',
                     data: mockSecurityEvents.failed_logins,
-                    elasticQuery: '{"bool":{"must":[{"match":{"event.outcome":"failure"}},{"match":{"event.category":"authentication"}},{"range":{"@timestamp":{"gte":"now-24h"}}}]}}',
+                    elasticQuery: 'index=security sourcetype=auth eventtype=failed_login earliest=-1d@d latest=@d',
                     insights: [
                         'Multiple failed attempts from 192.168.1.100',
                         '5 unique users affected in the last 24 hour',
@@ -435,14 +435,14 @@
                     ]
                 };
             }
-            
+
             if (lowerQuery.includes('malware') || lowerQuery.includes('virus') || lowerQuery.includes('threat')) {
                 return {
                     type: 'malware_detections',
                     title: 'Malware Detections',
                     description: 'Malicious files and threats identified',
                     data: mockSecurityEvents.malware_detections,
-                    elasticQuery: '{"bool":{"must":[{"match":{"event.category":"malware"}},{"range":{"@timestamp":{"gte":"now-1h"}}}]}}',
+                    elasticQuery: 'index=security sourcetype=malware earliest=-1h@h latest=@h',
                     insights: [
                         '3 malware samples detected in the last hour',
                         'All threats successfully contained',
@@ -450,14 +450,14 @@
                     ]
                 };
             }
-            
+
             if (lowerQuery.includes('network') || lowerQuery.includes('anomal') || lowerQuery.includes('traffic')) {
                 return {
                     type: 'network_anomalies',
                     title: 'Network Anomalies',
                     description: 'Unusual network traffic patterns detected',
                     data: mockSecurityEvents.network_anomalies,
-                    elasticQuery: '{"bool":{"must":[{"match":{"event.category":"network"}},{"range":{"bytes":{"gte":1000000}}}]}}',
+                    elasticQuery: 'index=security sourcetype=network eventtype=anomaly earliest=@d latest=now',
                     insights: [
                         'Large data transfer detected from 192.168.1.50',
                         'High frequency DNS queries from 10.0.0.25',
@@ -465,14 +465,29 @@
                     ]
                 };
             }
-            
+
+            if (lowerQuery.includes('high severity') || lowerQuery.includes('critical') || lowerQuery.includes('high priority')) {
+                return {
+                    type: 'high_severity',
+                    title: 'High Severity Security Events',
+                    description: 'Critical and high-priority security incidents',
+                    data: [...mockSecurityEvents.failed_logins.filter(item => item.severity === 'high'), ...mockSecurityEvents.malware_detections],
+                    elasticQuery: 'index=security severity>=high',
+                    insights: [
+                        'Critical threats requiring immediate attention',
+                        'Multiple authentication failures detected',
+                        'Malware incidents identified and contained'
+                    ]
+                };
+            }
+
             // Default response for other queries
             return {
                 type: 'general',
                 title: 'Security Overview',
                 description: 'General security status and recent events',
                 data: [...mockSecurityEvents.failed_logins.slice(0, 3), ...mockSecurityEvents.malware_detections.slice(0, 2)],
-                elasticQuery: '{"bool":{"must":[{"range":{"@timestamp":{"gte":"now-1h"}}}]}}',
+                elasticQuery: 'index=security earliest=-1h@h latest=@h',
                 insights: [
                     'Total of 100 security events in the last hour',
                     'Critical threats: 2, High: 8, Medium: 15, Low: 75',
