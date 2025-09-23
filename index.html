@@ -427,7 +427,7 @@
                     title: 'Failed Login Attempts',
                     description: 'Recent authentication failures detected',
                     data: mockSecurityEvents.failed_logins,
-                    elasticQuery: 'index=security sourcetype=auth eventtype=failed_login earliest=-1d@d latest=@d',
+                    elasticQuery: 'index=endpoint Keywords="Audit Failure" EventCode=4625',
                     insights: [
                         'Multiple failed attempts from 192.168.1.100',
                         '5 unique users affected in the last 24 hour',
@@ -442,7 +442,7 @@
                     title: 'Malware Detections',
                     description: 'Malicious files and threats identified',
                     data: mockSecurityEvents.malware_detections,
-                    elasticQuery: 'index=security sourcetype=malware earliest=-1h@h latest=@h',
+                    elasticQuery: 'index=endpoint EventCode=5061',
                     insights: [
                         '3 malware samples detected in the last hour',
                         'All threats successfully contained',
@@ -457,7 +457,7 @@
                     title: 'Network Anomalies',
                     description: 'Unusual network traffic patterns detected',
                     data: mockSecurityEvents.network_anomalies,
-                    elasticQuery: 'index=security sourcetype=network eventtype=anomaly earliest=@d latest=now',
+                    elasticQuery: 'index=endpoint EventCode=4776',
                     insights: [
                         'Large data transfer detected from 192.168.1.50',
                         'High frequency DNS queries from 10.0.0.25',
@@ -472,7 +472,7 @@
                     title: 'High Severity Security Events',
                     description: 'Critical and high-priority security incidents',
                     data: [...mockSecurityEvents.failed_logins.filter(item => item.severity === 'high'), ...mockSecurityEvents.malware_detections],
-                    elasticQuery: 'index=security severity>=high',
+                    elasticQuery: 'index=endpoint Security_ID="S-1-5-20"',
                     insights: [
                         'Critical threats requiring immediate attention',
                         'Multiple authentication failures detected',
