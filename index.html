@@ -427,7 +427,7 @@
                     title: 'Failed Login Attempts',
                     description: 'Recent authentication failures detected',
                     data: mockSecurityEvents.failed_logins,
-                    elasticQuery: 'index=endpoint Keywords="Audit Failure" EventCode=4625',
+                    elasticQuery: '{"index": "endpoint", "body": {"query": {"bool": {"must": [ {"term": {"Keywords": "Audit Failure"}}, {"term": {"EventCode": 4625} } ]}}}}',
                     insights: [
                         'Multiple failed attempts from 192.168.10.10',
                         '5 unique users affected in the last 24 hour',
@@ -442,7 +442,7 @@
                     title: 'Malware Detections',
                     description: 'Malicious files and threats identified',
                     data: mockSecurityEvents.malware_detections,
-                    elasticQuery: 'index=endpoint EventCode=5061',
+                    elasticQuery: '{"index": "endpoint", "body": {"query": {"bool": {"must": [ {"term": {"EventCode": 5061} } ]}}}}',
                     insights: [
                         'Cryptographic Operations',
                         'All threats successfully contained',
@@ -457,7 +457,7 @@
                     title: 'Network Anomalies',
                     description: 'Unusual network traffic patterns detected',
                     data: mockSecurityEvents.network_anomalies,
-                    elasticQuery: 'index=endpoint EventCode=4776',
+                    elasticQuery: '{"index": "endpoint", "body": {"query": {"bool": {"must": [ {"term": {"EventCode": 4776} } ]}}}}',
                     insights: [
                         'Large data transfer detected from 192.168.1.5',
                         'High frequency DNS queries from 10.0.0.25',
@@ -472,7 +472,7 @@
                     title: 'High Severity Security Events',
                     description: 'Critical and high-priority security incidents',
                     data: [...mockSecurityEvents.failed_logins.filter(item => item.severity === 'high'), ...mockSecurityEvents.malware_detections],
-                    elasticQuery: 'index=endpoint EventCode=4624 source="WinEventLog:Security" Impersonation_Level=Impersonation Keywords="Audit Success" Authentication_Package=NTLM',
+                    elasticQuery: '{"index": "endpoint", "body": {"query": {"bool": {"must": [ {"term": {"EventCode": 4624}}, {"term": {"source": "WinEventLog:Security"}}, {"term": {"Impersonation_Level": "Impersonation"}}, {"term": {"Keywords": "Audit Success"}}, {"term": {"Authentication_Package": "NTLM"}}]}}}}',
                     insights: [
                         'Critical threats requiring immediate attention',
                         'Multiple authentication failures detected',
@@ -487,7 +487,7 @@
                 title: 'Security Overview',
                 description: 'General security status and recent events',
                 data: [...mockSecurityEvents.failed_logins.slice(0, 3), ...mockSecurityEvents.malware_detections.slice(0, 2)],
-                elasticQuery: 'index=security earliest=-1h@h latest=@h',
+                elasticQuery: '{"index": "security", "body": {"query": {"range": {"@timestamp": {"gte": "now-1h", "lte": "now"}}}}}',
                 insights: [
                     'Total of 100 security events',
                     'Critical threats: 2, High: 8, Medium: 15, Low: 75',
