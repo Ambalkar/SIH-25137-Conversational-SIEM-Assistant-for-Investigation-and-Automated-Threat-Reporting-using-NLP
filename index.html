@@ -4,10 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NLP SIEM Dashboard</title>
-    <!-- Tailwind CSS via CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Recharts for charts -->
-    <script src="https://unpkg.com/recharts/umd/Recharts.min.js"></script>
     <style>
         .fade-in {
             animation: fadeIn 0.5s;
@@ -30,7 +27,6 @@
 </head>
 <body class="min-h-screen bg-gray-50">
     <div id="app">
-        <!-- Header -->
         <header class="bg-white border-b border-gray-200 shadow-sm">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="flex items-center justify-between h-16">
@@ -49,11 +45,6 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
                             </svg>
                         </button>
-                        <button class="p-2 text-gray-400 hover:text-gray-600" id="filter-btn">
-                            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path>
-                            </svg>
-                        </button>
                         <div class="flex items-center space-x-2 text-sm text-gray-600">
                             <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
@@ -66,7 +57,6 @@
         </header>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-            <!-- Stats Overview -->
             <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
                 <div class="bg-white rounded-lg shadow p-6">
                     <div class="flex items-center justify-between">
@@ -102,16 +92,16 @@
                 <div class="bg-white rounded-lg shadow p-6">
                     <div class="flex items-center justify-between">
                         <div>
-                            <p class="text-sm font-medium text-gray-600">Affected Users</p>
-                            <p class="text-3xl font-bold text-gray-900">156</p>
+                            <p class="text-sm font-medium text-gray-600">Threat Score</p>
+                            <p class="text-3xl font-bold text-orange-600">85</p>
                         </div>
-                        <div class="p-3 bg-yellow-50 rounded-full">
-                            <svg class="h-6 w-6 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                        <div class="p-3 bg-orange-50 rounded-full">
+                            <svg class="h-6 w-6 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.732-.833-2.5 0L4.268 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
                             </svg>
                         </div>
                     </div>
-                    <p class="text-sm text-gray-600 mt-2">Across 4 departments</p>
+                    <p class="text-sm text-orange-600 mt-2">APT29 Activity Detected</p>
                 </div>
                 
                 <div class="bg-white rounded-lg shadow p-6">
@@ -130,16 +120,12 @@
                 </div>
             </div>
 
-            <!-- Main Content Grid -->
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                <!-- Left Column - Query Interface -->
                 <div class="lg:col-span-2 space-y-6">
-                    <!-- Natural Language Query Interface -->
                     <div class="bg-white rounded-lg shadow">
                         <div class="p-6 border-b border-gray-200">
                             <h2 class="text-lg font-semibold text-gray-900 mb-4">Ask Your SIEM</h2>
                             
-                            <!-- Query Input -->
                             <div class="relative">
                                 <svg class="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
@@ -158,27 +144,25 @@
                                 </button>
                             </div>
 
-                            <!-- Predefined Queries -->
                             <div class="mt-4">
                                 <p class="text-sm text-gray-600 mb-2">Quick queries:</p>
                                 <div class="flex flex-wrap gap-2" id="predefined-queries">
-                                    <button class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1 rounded-full transition-colors">
-                                        Show me failed login attempts 
+                                    <button class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1 rounded-full">
+                                        Show me failed login attempts
                                     </button>
-                                    <button class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1 rounded-full transition-colors">
-                                        Find malware detections
+                                    <button class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1 rounded-full">
+                                        Find PowerShell malware activity
                                     </button>
-                                    <button class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1 rounded-full transition-colors">
-                                        What network anomalies occurred ?
+                                    <button class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1 rounded-full">
+                                        Show reconnaissance activities
                                     </button>
-                                    <button class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1 rounded-full transition-colors">
-                                        Show high severity security events
+                                    <button class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1 rounded-full">
+                                        Display credential dumping attempts
                                     </button>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Conversation History -->
                         <div class="p-6 max-h-96 overflow-y-auto scrollbar-hide" id="conversation-history">
                             <div class="text-center text-gray-500 py-8">
                                 <svg class="h-12 w-12 mx-auto mb-4 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -190,7 +174,6 @@
                         </div>
                     </div>
 
-                    <!-- Results Display -->
                     <div class="bg-white rounded-lg shadow hidden" id="results-container">
                         <div class="p-6 border-b border-gray-200">
                             <h3 class="text-lg font-semibold text-gray-900" id="results-title"></h3>
@@ -207,31 +190,14 @@
                                             <th class="text-left py-2 text-gray-600">Severity</th>
                                         </tr>
                                     </thead>
-                                    <tbody id="results-table-body">
-                                        <!-- Results will be populated here -->
-                                    </tbody>
+                                    <tbody id="results-table-body"></tbody>
                                 </table>
                             </div>
                         </div>
                     </div>
-
-                    <!-- Charts Section -->
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div class="bg-white rounded-lg shadow p-6">
-                            <h3 class="text-lg font-semibold text-gray-900 mb-4">Alerts Timeline</h3>
-                            <div id="alerts-chart" style="height: 200px;"></div>
-                        </div>
-
-                        <div class="bg-white rounded-lg shadow p-6">
-                            <h3 class="text-lg font-semibold text-gray-900 mb-4">Threat Distribution</h3>
-                            <div id="threat-chart" style="height: 200px;"></div>
-                        </div>
-                    </div>
                 </div>
 
-                <!-- Right Column - Context & Info -->
                 <div class="space-y-6">
-                    <!-- API Status -->
                     <div class="bg-white rounded-lg shadow p-6">
                         <h3 class="text-lg font-semibold text-gray-900 mb-4">System Status</h3>
                         <div class="space-y-3">
@@ -256,78 +222,45 @@
                                     Active
                                 </span>
                             </div>
-                            <div class="flex items-center justify-between">
-                                <span class="text-sm text-gray-600">Context Manager</span>
-                                <span class="flex items-center text-sm text-green-600">
-                                    <div class="w-2 h-2 bg-green-500 rounded-full mr-2"></div>
-                                    Ready
-                                </span>
-                            </div>
                         </div>
                     </div>
 
-                    <!-- Top Risky IPs -->
                     <div class="bg-white rounded-lg shadow p-6">
-                        <h3 class="text-lg font-semibold text-gray-900 mb-4">Top Risky IPs</h3>
-                        <div class="space-y-3" id="risky-ips">
-                            <div class="flex items-center justify-between">
-                                <div>
-                                    <p class="font-mono text-sm text-gray-900">203.0.113.42</p>
-                                    <p class="text-xs text-gray-500">15 incidents</p>
-                                </div>
-                                <span class="px-2 py-1 rounded-full text-xs font-medium text-red-600 bg-red-50">
-                                    High
-                                </span>
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">APT29 Indicators</h3>
+                        <div class="space-y-3">
+                            <div class="p-3 bg-red-50 border border-red-200 rounded">
+                                <p class="text-sm font-medium text-red-800">⚠️ High Threat Score</p>
+                                <p class="text-xs text-red-600 mt-1">Score: 85/100</p>
                             </div>
-                            <div class="flex items-center justify-between">
-                                <div>
-                                    <p class="font-mono text-sm text-gray-900">192.168.1.100</p>
-                                    <p class="text-xs text-gray-500">8 incidents</p>
-                                </div>
-                                <span class="px-2 py-1 rounded-full text-xs font-medium text-yellow-600 bg-yellow-50">
-                                    Medium
-                                </span>
+                            <div class="p-3 bg-orange-50 border border-orange-200 rounded">
+                                <p class="text-sm font-medium text-orange-800">🔍 Active Reconnaissance</p>
+                                <p class="text-xs text-orange-600 mt-1">Discovery tools detected</p>
                             </div>
-                            <div class="flex items-center justify-between">
-                                <div>
-                                    <p class="font-mono text-sm text-gray-900">10.0.0.15</p>
-                                    <p class="text-xs text-gray-500">6 incidents</p>
-                                </div>
-                                <span class="px-2 py-1 rounded-full text-xs font-medium text-yellow-600 bg-yellow-50">
-                                    Medium
-                                </span>
-                            </div>
-                            <div class="flex items-center justify-between">
-                                <div>
-                                    <p class="font-mono text-sm text-gray-900">172.16.0.5</p>
-                                    <p class="text-xs text-gray-500">3 incidents</p>
-                                </div>
-                                <span class="px-2 py-1 rounded-full text-xs font-medium text-green-600 bg-green-50">
-                                    Low
-                                </span>
+                            <div class="p-3 bg-yellow-50 border border-yellow-200 rounded">
+                                <p class="text-sm font-medium text-yellow-800">🎯 Lateral Movement</p>
+                                <p class="text-xs text-yellow-600 mt-1">RDP activity observed</p>
                             </div>
                         </div>
                     </div>
 
-                    <!-- NLP Capabilities -->
                     <div class="bg-white rounded-lg shadow p-6">
                         <h3 class="text-lg font-semibold text-gray-900 mb-4">Supported Queries</h3>
                         <div class="space-y-2 text-sm text-gray-600">
                             <div class="p-2 bg-gray-50 rounded">
-                                <p class="font-medium">Time-based queries:</p>
-                                <p class="text-xs">"yesterday", "last hour", "this week"</p>
+                                <p class="font-medium">Authentication:</p>
+                                <p class="text-xs">"failed logins", "admin access"</p>
                             </div>
                             <div class="p-2 bg-gray-50 rounded">
-                                <p class="font-medium">Event types:</p>
-                                <p class="text-xs">"failed logins", "malware", "network anomalies"</p>
+                                <p class="font-medium">Malware:</p>
+                                <p class="text-xs">"PowerShell activity", "suspicious scripts"</p>
                             </div>
                             <div class="p-2 bg-gray-50 rounded">
-                                <p class="font-medium">Severity filters:</p>
-                                <p class="text-xs">"high priority", "critical alerts", "low risk"</p>
+                                <p class="font-medium">Network:</p>
+                                <p class="text-xs">"HTTPS exfiltration", "anomalies"</p>
                             </div>
                             <div class="p-2 bg-gray-50 rounded">
-                                <p class="font-medium">User/IP queries:</p>
-                                <p class="text-xs">"from user john", "IP 192.168.1.1"</p>
+                                <p class="font-medium">APT29:</p>
+                                <p class="text-xs">"reconnaissance", "persistence", "credential dumping"</p>
                             </div>
                         </div>
                     </div>
@@ -337,45 +270,45 @@
     </div>
 
     <script>
-        // Mock security event data
         const mockSecurityEvents = {
             failed_logins: [
-                { timestamp: '2024-09-19 14:30:15', user: 'admin@corp.com', ip: '192.168.1.100', reason: 'Invalid password', severity: 'medium' },
-                { timestamp: '2024-09-19 14:28:42', user: 'jsmith@corp.com', ip: '10.0.0.15', reason: 'Account locked', severity: 'high' },
-                { timestamp: '2024-09-19 14:25:10', user: 'service_account', ip: '172.16.0.5', reason: 'Invalid credentials', severity: 'low' },
-                { timestamp: '2024-09-19 14:20:33', user: 'admin@corp.com', ip: '192.168.1.100', reason: 'Invalid password', severity: 'medium' },
-                { timestamp: '2024-09-19 14:15:55', user: 'unknown_user', ip: '203.0.113.42', reason: 'User not found', severity: 'high' }
+                { timestamp: '2025-10-14 22:45:15', user: 'AdminUser', ip: '192.168.1.100', event_id: '4625', reason: 'Invalid password', severity: 'high', logon_type: '3' },
+                { timestamp: '2025-10-14 22:43:42', user: 'jsmith@corp.com', ip: '10.0.0.15', event_id: '4625', reason: 'Account locked', severity: 'high', logon_type: '3' },
+                { timestamp: '2025-10-14 22:40:10', user: 'service_admin', ip: '172.16.0.5', event_id: '4624', reason: 'Network logon (Admin)', severity: 'medium', logon_type: '3' },
+                { timestamp: '2025-10-14 22:35:33', user: 'DomainAdmin', ip: '192.168.1.100', event_id: '4625', reason: 'Failed authentication', severity: 'high', logon_type: '3' }
             ],
             malware_detections: [
-                { timestamp: '2024-09-19 15:45:20', file: 'suspicious.exe', host: 'WS-001', signature: 'Trojan.Generic', action: 'Quarantined' },
-                { timestamp: '2024-09-19 15:30:15', file: 'malware.dll', host: 'SRV-DB01', signature: 'Backdoor.Agent', action: 'Blocked' },
-                { timestamp: '2024-09-19 15:15:08', file: 'payload.js', host: 'WS-045', signature: 'JS.Downloader', action: 'Deleted' }
+                { timestamp: '2025-10-14 23:00:20', rule: 'APT29 Suspicious PowerShell Activity', host: 'WS-001', process: 'powershell.exe', command: 'IEX (New-Object Net.WebClient).DownloadString', severity: 'critical' },
+                { timestamp: '2025-10-14 22:55:15', rule: 'APT29 Office Document PowerShell Execution', host: 'WS-045', process: 'WINWORD.EXE', child: 'powershell.exe', severity: 'critical' },
+                { timestamp: '2025-10-14 22:50:08', rule: 'APT29 Suspicious PowerShell Activity', host: 'SRV-DB01', process: 'powershell.exe', command: 'Invoke-Expression', severity: 'high' }
             ],
             network_anomalies: [
-                { timestamp: '2024-09-19 16:10:30', source: '10.0.0.25', destination: '8.8.8.8', bytes: 1048576, protocol: 'DNS', anomaly: 'High frequency queries' },
-                { timestamp: '2024-09-19 16:05:15', source: '192.168.1.50', destination: '203.0.113.100', bytes: 52428800, protocol: 'HTTP', anomaly: 'Large data transfer' },
-                { timestamp: '2024-09-19 15:55:42', source: '172.16.0.10', destination: '185.199.108.153', bytes: 2097152, protocol: 'HTTPS', anomaly: 'Unusual destination' }
+                { timestamp: '2025-10-14 23:15:30', rule: 'APT29 HTTPS Exfiltration', source: '10.0.2.15', destination: '185.199.108.153', port: '443', bytes: 1048576, severity: 'critical' },
+                { timestamp: '2025-10-14 23:10:15', source: '192.168.1.50', destination: '203.0.113.100', port: '8443', protocol: 'HTTPS', bytes: 52428800, severity: 'high' },
+                { timestamp: '2025-10-14 23:05:42', source: '172.16.0.10', destination: '104.16.249.249', port: '443', protocol: 'HTTPS', bytes: 2097152, severity: 'medium' }
+            ],
+            reconnaissance: [
+                { timestamp: '2025-10-14 22:30:30', rule: 'APT29 Discovery Tools', process: 'whoami.exe', command: 'whoami /all', host: 'WS-001', severity: 'medium' },
+                { timestamp: '2025-10-14 22:31:45', rule: 'APT29 Discovery Tools', process: 'net.exe', command: 'net group "Domain Admins" /domain', host: 'WS-001', severity: 'high' },
+                { timestamp: '2025-10-14 22:33:22', rule: 'APT29 Discovery Tools', process: 'nltest.exe', command: 'nltest /domain_trusts', host: 'WS-001', severity: 'high' }
+            ],
+            persistence: [
+                { timestamp: '2025-10-14 23:20:18', rule: 'APT29 Scheduled Task Persistence', task_name: 'WindowsUpdate', event_id: '4698', host: 'SRV-DB01', severity: 'critical' },
+                { timestamp: '2025-10-14 23:21:33', rule: 'APT29 Scheduled Task Persistence', task_name: 'SystemMaintenance', event_id: '4698', host: 'WS-045', severity: 'critical' }
+            ],
+            credential_dumping: [
+                { timestamp: '2025-10-14 23:25:42', rule: 'APT29 LSASS Memory Access', process: 'suspicious.exe', target: 'lsass.exe', event_id: '10', host: 'WS-001', severity: 'critical' },
+                { timestamp: '2025-10-14 23:26:15', rule: 'APT29 LSASS Memory Access', process: 'procdump.exe', target: 'lsass.exe', event_id: '10', host: 'SRV-DB01', severity: 'critical' }
+            ],
+            lateral_movement: [
+                { timestamp: '2025-10-14 23:28:55', rule: 'APT29 RDP Lateral Movement', source: 'WS-001', destination: 'SRV-DB01', user: 'admin', event_id: '4624', logon_type: '10', severity: 'high' },
+                { timestamp: '2025-10-14 23:30:20', rule: 'APT29 RDP Lateral Movement', source: 'SRV-DB01', destination: 'DC-01', user: 'admin', event_id: '4624', logon_type: '10', severity: 'critical' }
             ]
         };
 
-        // Chart data
-        const hourlyAlerts = [
-            { hour: '00:00', alerts: 12 }, { hour: '04:00', alerts: 8 }, { hour: '08:00', alerts: 25 },
-            { hour: '12:00', alerts: 18 }, { hour: '16:00', alerts: 35 }, { hour: '20:00', alerts: 22 }
-        ];
-
-        const threatTypes = [
-            { name: 'Failed Logins', value: 45, color: '#ff6b6b' },
-            { name: 'Malware', value: 23, color: '#4ecdc4' },
-            { name: 'Network Anomalies', value: 18, color: '#45b7d1' },
-            { name: 'Policy Violations', value: 14, color: '#96ceb4' }
-        ];
-
-        // State variables
         let conversationHistory = [];
         let isProcessing = false;
 
-        // DOM Elements
         const queryInput = document.getElementById('query-input');
         const queryBtn = document.getElementById('query-btn');
         const conversationHistoryEl = document.getElementById('conversation-history');
@@ -386,20 +319,14 @@
         const lastUpdatedEl = document.getElementById('last-updated');
         const predefinedQueriesEl = document.getElementById('predefined-queries');
 
-        // Initialize
         document.addEventListener('DOMContentLoaded', function() {
-            // Set last updated time
             lastUpdatedEl.textContent = `Last updated: ${new Date().toLocaleTimeString()}`;
             
-            // Add event listeners
             queryBtn.addEventListener('click', handleQuery);
             queryInput.addEventListener('keypress', function(e) {
-                if (e.key === 'Enter') {
-                    handleQuery();
-                }
+                if (e.key === 'Enter') handleQuery();
             });
             
-            // Add predefined query handlers
             const predefinedButtons = predefinedQueriesEl.querySelectorAll('button');
             predefinedButtons.forEach(button => {
                 button.addEventListener('click', function() {
@@ -407,91 +334,159 @@
                 });
             });
             
-            // Add refresh button handler
             document.getElementById('refresh-btn').addEventListener('click', function() {
                 location.reload();
             });
-            
-            // Simple chart rendering (in a real app, you would use a proper charting library)
-            renderSimpleCharts();
         });
 
-        // Natural Language Processing simulation
         function processNLQuery(userQuery) {
             const lowerQuery = userQuery.toLowerCase();
             
-            // Simulate NLP parsing with different query patterns
-            if (lowerQuery.includes('failed login') || lowerQuery.includes('login fail')) {
+            if (lowerQuery.includes('failed login') || lowerQuery.includes('authentication fail')) {
                 return {
                     type: 'failed_logins',
                     title: 'Failed Login Attempts',
-                    description: 'Recent authentication failures detected',
+                    description: 'Authentication failures including admin account access attempts',
                     data: mockSecurityEvents.failed_logins,
-                    elasticQuery: '{"index": "endpoint", "body": {"query": {"bool": {"must": [ {"term": {"Keywords": "Audit Failure"}}, {"term": {"EventCode": 4625} } ]}}}}',
+                    elasticQuery: 'winlog.event_id:4625 OR (winlog.event_id:4624 AND winlog.event_data.LogonType:3 AND user.name:*Admin*)',
+                    mitre: 'T1078 - Valid Accounts',
                     insights: [
-                        'Multiple failed attempts from 192.168.10.10',
-                        '5 unique users affected in the last 24 hour',
-                        'Account lockout triggered for drao@dev.local'
+                        'Multiple failed attempts targeting admin accounts',
+                        'Network logon type 3 indicates remote authentication',
+                        'Potential brute force or credential stuffing attack'
                     ]
                 };
             }
 
-            if (lowerQuery.includes('malware') || lowerQuery.includes('virus') || lowerQuery.includes('threat')) {
+            if (lowerQuery.includes('malware') || lowerQuery.includes('powershell')) {
                 return {
                     type: 'malware_detections',
-                    title: 'Malware Detections',
-                    description: 'Malicious files and threats identified',
+                    title: 'APT29 PowerShell Malware Activity',
+                    description: 'Suspicious PowerShell execution patterns associated with APT29',
                     data: mockSecurityEvents.malware_detections,
-                    elasticQuery: '{"index": "endpoint", "body": {"query": {"bool": {"must": [ {"term": {"EventCode": 5061} } ]}}}}',
+                    elasticQuery: 'rule_name:"APT29 Suspicious PowerShell Activity" OR rule_name:"APT29 Office Document PowerShell Execution"',
+                    mitre: 'T1059.001 - PowerShell',
                     insights: [
-                        'Cryptographic Operations',
-                        'All threats successfully contained',
-                        'ADDC01 shows repeated infections'
+                        'PowerShell download cradles detected (living-off-the-land technique)',
+                        'Office documents spawning PowerShell processes',
+                        'Typical APT29 initial access and execution pattern'
                     ]
                 };
             }
 
-            if (lowerQuery.includes('network') || lowerQuery.includes('anomal') || lowerQuery.includes('traffic')) {
+            if (lowerQuery.includes('network') || lowerQuery.includes('exfiltration') || lowerQuery.includes('anomal')) {
                 return {
                     type: 'network_anomalies',
-                    title: 'Network Anomalies',
-                    description: 'Unusual network traffic patterns detected',
+                    title: 'Network Anomalies - Potential Exfiltration',
+                    description: 'Suspicious HTTPS traffic and potential data exfiltration',
                     data: mockSecurityEvents.network_anomalies,
-                    elasticQuery: '{"index": "endpoint", "body": {"query": {"bool": {"must": [ {"term": {"EventCode": 4776} } ]}}}}',
+                    elasticQuery: 'rule_name:"APT29 HTTPS Exfiltration" OR (winlog.event_id:3 AND winlog.event_data.DestinationPort:(443 OR 8443) AND NOT winlog.event_data.DestinationIp:10.0.2.*)',
+                    mitre: 'T1041 - Exfiltration Over C2 Channel',
                     insights: [
-                        'Large data transfer detected from 192.168.1.5',
-                        'High frequency DNS queries from 10.0.0.25',
-                        'Connection to unusual external destination'
+                        'Large HTTPS transfers to external IPs',
+                        'Non-standard ports (8443) used for encrypted traffic',
+                        'Traffic patterns consistent with APT29 exfiltration TTPs'
                     ]
                 };
             }
 
-            if (lowerQuery.includes('high severity') || lowerQuery.includes('critical') || lowerQuery.includes('high priority')) {
+            if (lowerQuery.includes('reconnaissance') || lowerQuery.includes('discovery') || lowerQuery.includes('recon')) {
+                return {
+                    type: 'reconnaissance',
+                    title: 'APT29 Reconnaissance Activities',
+                    description: 'Discovery and enumeration tools execution',
+                    data: mockSecurityEvents.reconnaissance,
+                    elasticQuery: 'rule_name:"APT29 Discovery Tools" OR (winlog.event_id:4688 AND winlog.event_data.NewProcessName:(*whoami* OR *ipconfig* OR *nslookup* OR *net.exe* OR *systeminfo* OR *tasklist*))',
+                    mitre: 'T1087 - Account Discovery, T1069 - Permission Groups Discovery',
+                    insights: [
+                        'Systematic enumeration of domain structure',
+                        'Native Windows tools used for stealth',
+                        'Domain trust and admin group discovery attempts'
+                    ]
+                };
+            }
+
+            if (lowerQuery.includes('persistence')) {
+                return {
+                    type: 'persistence',
+                    title: 'APT29 Persistence Mechanisms',
+                    description: 'Scheduled task creation for maintaining access',
+                    data: mockSecurityEvents.persistence,
+                    elasticQuery: 'rule_name:"APT29 Scheduled Task Persistence" OR winlog.event_id:4698 OR threat_technique:T1053.005',
+                    mitre: 'T1053.005 - Scheduled Task',
+                    insights: [
+                        'Malicious scheduled tasks created on multiple hosts',
+                        'Tasks named to blend with legitimate Windows tasks',
+                        'Ensures attacker maintains access after reboot'
+                    ]
+                };
+            }
+
+            if (lowerQuery.includes('credential') || lowerQuery.includes('lsass') || lowerQuery.includes('dump')) {
+                return {
+                    type: 'credential_dumping',
+                    title: 'APT29 Credential Dumping Attempts',
+                    description: 'LSASS memory access for credential harvesting',
+                    data: mockSecurityEvents.credential_dumping,
+                    elasticQuery: 'rule_name:"APT29 LSASS Memory Access" OR (winlog.event_id:10 AND winlog.event_data.TargetImage:*lsass.exe*) OR threat_technique:T1003.001',
+                    mitre: 'T1003.001 - LSASS Memory',
+                    insights: [
+                        'Direct memory access to LSASS process detected',
+                        'Tools like Mimikatz or ProcDump likely used',
+                        'Critical - enables harvesting of plaintext credentials'
+                    ]
+                };
+            }
+
+            if (lowerQuery.includes('lateral') || lowerQuery.includes('movement') || lowerQuery.includes('rdp')) {
+                return {
+                    type: 'lateral_movement',
+                    title: 'APT29 Lateral Movement via RDP',
+                    description: 'Remote Desktop Protocol used for lateral movement',
+                    data: mockSecurityEvents.lateral_movement,
+                    elasticQuery: 'rule_name:"APT29 RDP Lateral Movement" OR (winlog.event_id:4624 AND winlog.event_data.LogonType:10) OR threat_technique:T1021.001',
+                    mitre: 'T1021.001 - Remote Desktop Protocol',
+                    insights: [
+                        'RDP connections between compromised systems',
+                        'Stolen credentials used for authentication',
+                        'Movement toward high-value targets (Domain Controllers)'
+                    ]
+                };
+            }
+
+            if (lowerQuery.includes('high severity') || lowerQuery.includes('critical') || lowerQuery.includes('apt29')) {
+                const combinedData = [
+                    ...mockSecurityEvents.malware_detections,
+                    ...mockSecurityEvents.credential_dumping,
+                    ...mockSecurityEvents.persistence.slice(0, 2)
+                ];
+                
                 return {
                     type: 'high_severity',
-                    title: 'High Severity Security Events',
-                    description: 'Critical and high-priority security incidents',
-                    data: [...mockSecurityEvents.failed_logins.filter(item => item.severity === 'high'), ...mockSecurityEvents.malware_detections],
-                    elasticQuery: '{"index": "endpoint", "body": {"query": {"bool": {"must": [ {"term": {"EventCode": 4624}}, {"term": {"source": "WinEventLog:Security"}}, {"term": {"Impersonation_Level": "Impersonation"}}, {"term": {"Keywords": "Audit Success"}}, {"term": {"Authentication_Package": "NTLM"}}]}}}}',
+                    title: 'High Severity APT29 Threat Hunt Results',
+                    description: 'Critical and high-priority APT29 indicators',
+                    data: combinedData,
+                    elasticQuery: 'aptgroup:"APT29" AND (threat_score >= 75 OR alert_level:("high" OR "critical"))',
+                    mitre: 'Multiple APT29 TTPs',
                     insights: [
-                        'Critical threats requiring immediate attention',
-                        'Multiple authentication failures detected',
-                        'Malware incidents identified and contained'
+                        'APT29 campaign detected across multiple attack phases',
+                        'Threat score of 85/100 indicates active intrusion',
+                        'Immediate incident response required'
                     ]
                 };
             }
 
-            // Default response for other queries
             return {
                 type: 'general',
                 title: 'Security Overview',
-                description: 'General security status and recent events',
-                data: [...mockSecurityEvents.failed_logins.slice(0, 3), ...mockSecurityEvents.malware_detections.slice(0, 2)],
-                elasticQuery: '{"index": "security", "body": {"query": {"range": {"@timestamp": {"gte": "now-1h", "lte": "now"}}}}}',
+                description: 'General security status and recent high-priority events',
+                data: [...mockSecurityEvents.failed_logins.slice(0, 2), ...mockSecurityEvents.malware_detections.slice(0, 2)],
+                elasticQuery: 'alert_level:("high" OR "critical") AND @timestamp >= now-1h',
+                mitre: 'Multiple Techniques',
                 insights: [
-                    'Total of 100 security events',
-                    'Critical threats: 2, High: 8, Medium: 15, Low: 75',
-                    'All critical threats have been addressed'
+                    'Mixed security events detected in last hour',
+                    'Focus on authentication and execution phases',
+                    'Review full threat context for correlation'
                 ]
             };
         }
@@ -503,17 +498,14 @@
             queryBtn.textContent = 'Processing...';
             queryBtn.disabled = true;
             
-            // Add user query to conversation
             const userMessage = { type: 'user', content: queryInput.value, timestamp: new Date() };
             conversationHistory.push(userMessage);
             renderConversation();
             
-            // Simulate API processing delay
             await new Promise(resolve => setTimeout(resolve, 1500));
             
             const result = processNLQuery(queryInput.value);
             
-            // Add bot response to conversation
             const botMessage = { 
                 type: 'bot', 
                 content: result, 
@@ -572,21 +564,16 @@
                             <p class="text-sm text-gray-600 mb-2">${message.content.description}</p>
                             
                             <div class="bg-gray-800 text-green-400 text-xs p-2 rounded mt-2 font-mono">
-                                <div class="flex items-center justify-between mb-1">
-                                    <span class="text-gray-400">Generated Query:</span>
-                                    <button class="text-gray-400 hover:text-white">
-                                        <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
-                                        </svg>
-                                    </button>
-                                </div>
-                                <div class="overflow-x-auto">
-                                    ${message.content.elasticQuery}
-                                </div>
+                                <div class="text-gray-400 mb-1">Elasticsearch/KQL Query:</div>
+                                <div class="overflow-x-auto whitespace-pre-wrap">${message.content.elasticQuery}</div>
+                            </div>
+                            
+                            <div class="mt-2 p-2 bg-yellow-50 border border-yellow-200 rounded">
+                                <p class="text-xs font-medium text-yellow-800">MITRE ATT&CK: ${message.content.mitre}</p>
                             </div>
                             
                             <div class="mt-3">
-                                <p class="text-xs font-medium text-gray-700 mb-1">Key Insights:</p>
+                                <p class="text-xs font-medium text-gray-700 mb-1">Threat Intelligence:</p>
                                 <ul class="text-xs text-gray-600 space-y-1">
                                     ${message.content.insights.map(insight => `
                                         <li class="flex items-start space-x-1">
@@ -611,21 +598,19 @@
             resultsTitle.textContent = result.title;
             resultsDescription.textContent = result.description;
             
-            // Clear previous results
             resultsTableBody.innerHTML = '';
             
-            // Add new results
             result.data.forEach(item => {
                 const row = document.createElement('tr');
                 row.className = 'border-b border-gray-100 hover:bg-gray-50 fade-in';
                 
                 let detailsHtml = '';
                 if (item.user) {
-                    detailsHtml = `<span class="text-gray-900">${item.user}</span><div class="text-xs text-gray-500">${item.reason}</div>`;
-                } else if (item.file) {
-                    detailsHtml = `<span class="text-gray-900">${item.file}</span><div class="text-xs text-gray-500">${item.signature}</div>`;
-                } else if (item.anomaly) {
-                    detailsHtml = `<span class="text-gray-900">${item.anomaly}</span><div class="text-xs text-gray-500">${item.protocol}</div>`;
+                    detailsHtml = `<span class="text-gray-900">${item.user}</span><div class="text-xs text-gray-500">${item.reason || item.event_id}</div>`;
+                } else if (item.rule) {
+                    detailsHtml = `<span class="text-gray-900">${item.rule}</span><div class="text-xs text-gray-500 font-mono">${item.process || item.command || ''}</div>`;
+                } else if (item.source) {
+                    detailsHtml = `<span class="text-gray-900">${item.source} → ${item.destination}</span><div class="text-xs text-gray-500">Port: ${item.port || 'N/A'}</div>`;
                 }
                 
                 const source = item.ip || item.host || item.source || 'N/A';
@@ -633,17 +618,18 @@
                 let severityHtml = '';
                 if (item.severity) {
                     let severityClass = '';
-                    if (item.severity === 'high') severityClass = 'text-red-600 bg-red-50';
-                    else if (item.severity === 'medium') severityClass = 'text-yellow-600 bg-yellow-50';
-                    else if (item.severity === 'low') severityClass = 'text-green-600 bg-green-50';
+                    if (item.severity === 'critical') severityClass = 'text-red-600 bg-red-50 border border-red-200';
+                    else if (item.severity === 'high') severityClass = 'text-orange-600 bg-orange-50 border border-orange-200';
+                    else if (item.severity === 'medium') severityClass = 'text-yellow-600 bg-yellow-50 border border-yellow-200';
+                    else if (item.severity === 'low') severityClass = 'text-green-600 bg-green-50 border border-green-200';
                     
-                    severityHtml = `<span class="px-2 py-1 rounded-full text-xs font-medium ${severityClass}">${item.severity}</span>`;
+                    severityHtml = `<span class="px-2 py-1 rounded-full text-xs font-medium ${severityClass}">${item.severity.toUpperCase()}</span>`;
                 }
                 
                 row.innerHTML = `
-                    <td class="py-3 text-gray-900">${item.timestamp}</td>
+                    <td class="py-3 text-gray-900 font-mono text-xs">${item.timestamp}</td>
                     <td class="py-3">${detailsHtml}</td>
-                    <td class="py-3 text-gray-600">${source}</td>
+                    <td class="py-3 text-gray-600 font-mono text-xs">${source}</td>
                     <td class="py-3">${severityHtml}</td>
                 `;
                 
@@ -651,92 +637,7 @@
             });
             
             resultsContainer.classList.remove('hidden');
-            
-            // Scroll to results
             resultsContainer.scrollIntoView({ behavior: 'smooth' });
-        }
-
-        function getSeverityColor(severity) {
-            switch(severity) {
-                case 'high': return 'text-red-600 bg-red-50';
-                case 'medium': return 'text-yellow-600 bg-yellow-50';
-                case 'low': return 'text-green-600 bg-green-50';
-                default: return 'text-gray-600 bg-gray-50';
-            }
-        }
-
-        function renderSimpleCharts() {
-            // In a real implementation, you would use a charting library like Chart.js
-            // For this example, we'll just create simple SVG-based charts
-            
-            // Alerts timeline chart
-            const alertsChart = document.getElementById('alerts-chart');
-            const maxAlerts = Math.max(...hourlyAlerts.map(item => item.alerts));
-            
-            let alertsSvg = `<svg width="100%" height="100%" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">`;
-            
-            // Draw grid lines
-            for (let i = 0; i <= 5; i++) {
-                const y = 180 - (i * 30);
-                alertsSvg += `<line x1="40" y1="${y}" x2="380" y2="${y}" stroke="#e5e7eb" />`;
-                alertsSvg += `<text x="35" y="${y + 4}" text-anchor="end" font-size="10" fill="#6b7280">${Math.round(maxAlerts / 5 * i)}</text>`;
-            }
-            
-            // Draw data points and line
-            hourlyAlerts.forEach((item, index) => {
-                const x = 40 + (index * 60);
-                const y = 180 - (item.alerts / maxAlerts * 150);
-                
-                if (index > 0) {
-                    const prevX = 40 + ((index - 1) * 60);
-                    const prevY = 180 - (hourlyAlerts[index - 1].alerts / maxAlerts * 150);
-                    alertsSvg += `<line x1="${prevX}" y1="${prevY}" x2="${x}" y2="${y}" stroke="#3b82f6" stroke-width="2" />`;
-                }
-                
-                alertsSvg += `<circle cx="${x}" cy="${y}" r="4" fill="#3b82f6" />`;
-                alertsSvg += `<text x="${x}" y="195" text-anchor="middle" font-size="10" fill="#6b7280">${item.hour}</text>`;
-            });
-            
-            alertsSvg += `</svg>`;
-            alertsChart.innerHTML = alertsSvg;
-            
-            // Threat distribution chart
-            const threatChart = document.getElementById('threat-chart');
-            const total = threatTypes.reduce((sum, item) => sum + item.value, 0);
-            let currentAngle = 0;
-            
-            let threatSvg = `<svg width="100%" height="100%" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">`;
-            
-            threatTypes.forEach((item, index) => {
-                const sliceAngle = (item.value / total) * 2 * Math.PI;
-                const startAngle = currentAngle;
-                const endAngle = currentAngle + sliceAngle;
-                
-                // Calculate coordinates for the arc
-                const startX = 200 + 80 * Math.cos(startAngle);
-                const startY = 100 + 80 * Math.sin(startAngle);
-                const endX = 200 + 80 * Math.cos(endAngle);
-                const endY = 100 + 80 * Math.sin(endAngle);
-                
-                // Large arc flag (1 if slice angle is > 180 degrees, 0 otherwise)
-                const largeArcFlag = sliceAngle > Math.PI ? 1 : 0;
-                
-                // Draw the pie slice
-                threatSvg += `<path d="M200,100 L${startX},${startY} A80,80 0 ${largeArcFlag},1 ${endX},${endY} Z" fill="${item.color}" />`;
-                
-                // Calculate label position
-                const labelAngle = currentAngle + sliceAngle / 2;
-                const labelX = 200 + 100 * Math.cos(labelAngle);
-                const labelY = 100 + 100 * Math.sin(labelAngle);
-                
-                // Draw label
-                threatSvg += `<text x="${labelX}" y="${labelY}" text-anchor="middle" font-size="10" fill="#4b5563">${item.name} ${Math.round(item.value / total * 100)}%</text>`;
-                
-                currentAngle = endAngle;
-            });
-            
-            threatSvg += `</svg>`;
-            threatChart.innerHTML = threatSvg;
         }
     </script>
 </body>
